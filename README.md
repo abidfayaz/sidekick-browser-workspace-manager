@@ -69,9 +69,9 @@ Sidekick explores a simple product idea:
 - No account required
 - No analytics or telemetry
 - Product data is stored in your browser
-- AI Mode is off by default and needs your own Groq API key. Testing a valid key during onboarding turns it on.
+- AI Mode is off by default, needs your own Groq API key and turns on only when you choose
 - With AI Mode on, **some AI requests are automatic**, for example when you open Tab Triage or Save Work
-- With AI on or off, website icons are requested from Google, and those requests can include full page URLs
+- Website icons come from Chrome's local icon store, not an external icon service
 - Weather uses external location and forecast services once you set a location
 - The Groq key is stored locally and is not encrypted
 
@@ -100,17 +100,20 @@ To use AI features:
 
 ## Known limitations
 
+- **The 5-minute pass can end early.** Chrome shuts down the extension's idle background process, and blocking can then resume before five minutes are up.
+- After turning Focus Mode off or taking a pass, you may land on the site's home page instead of the exact page you requested.
 - Manual install only. Not on the Chrome Web Store.
 - No cloud sync or cross-device workspaces.
 - AI features depend on Groq availability and its usage limits. With AI on, saving to Read Later from the right-click menu, tab grouping and task splitting wait for the AI response before finishing.
 - Ask across tabs can report that nothing relevant was found if some AI requests fail on large selections.
+- Reading Mode drops embedded video and audio.
 - AI output quality has not been formally evaluated.
 - No independent user testing or security review yet.
 - This repository contains documentation and the release only, not the source code.
 
 ## Testing
 
-Tested manually by the builder across three fix rounds. The core logic also has 90 unit tests. There are no automated browser tests.
+For v1.0.1: 111 unit tests, plus scripted browser checks run with an AI coding assistant in an isolated headless Chrome, using local test pages and a simulated Groq service. These are not independent testing, customer validation or an evaluation of AI output. Manual testing by the builder informed the v1.0 fixes.
 
 ## Feedback
 

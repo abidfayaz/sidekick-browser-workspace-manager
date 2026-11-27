@@ -1,6 +1,6 @@
 # Sidekick Privacy Note
 
-Applies to the v1.0 Beta release.
+Applies to the v1.0.1 Beta release. The earlier v1.0 Beta requested website icons from Google using page URLs; update to v1.0.1 to stop that.
 
 Sidekick has no account, no backend of its own, no analytics, no telemetry and no remote configuration. Product data is stored in your browser. It is **not** true that nothing leaves your device: the external requests are listed below, and some happen with AI Mode off.
 
@@ -12,19 +12,11 @@ Bookmarks you create through Sidekick are ordinary Chrome bookmarks, so Chrome m
 
 ## External requests that do not depend on AI Mode
 
-### Website icons (Google favicon service)
+### Website icons
 
-To show website icons, Sidekick requests images from `www.google.com/s2/favicons`. **The request includes the full page URL** when these lists are displayed:
+Website icons come from Chrome's built-in local icon store. Sidekick does not contact an external icon service. If Chrome has no icon for a page, a default icon is shown. Chrome's own network behaviour is outside Sidekick's control.
 
-- open-tab and history results in the new-tab search bar
-- tab search and bookmark search in the popup
-- the Ask tab list in the popup
-- the new-tab bookmarks panel and bookmark command results
-- Read Later items saved with the on-page assistant button
-
-The recently closed list sends the domain only. Some other lists load a site's own icon address.
-
-This happens by default. There is currently no setting to turn it off.
+When you upgrade from v1.0, stored Google icon links on Read Later items are removed. Your items are kept.
 
 ### Weather (only after you set a location)
 
@@ -34,11 +26,13 @@ This happens by default. There is currently no setting to turn it off.
 
 ### Pages you navigate to
 
-Searches typed into the command bar open your selected search engine (Google, DuckDuckGo or Bing). Reading Mode may load images from the original article's servers.
+Searches typed into the command bar open your selected search engine (Google, DuckDuckGo or Bing). Reading Mode loads article images from the servers that host them.
 
 ## AI features (Groq)
 
-AI Mode is off by default and requires your own Groq API key. If you test a valid key during onboarding, **AI Mode is turned on automatically**. In Settings you can turn it on or off yourself, and removing the key turns it off.
+AI Mode is off by default and requires your own Groq API key. Testing a key only checks it. **AI Mode turns on only when you choose to turn it on**, during onboarding or in Settings. Removing the key turns it off. If you used v1.0, where onboarding turned AI Mode on after a key test, your setting is kept, so check it in Settings.
+
+Once AI Mode is on, there is no separate approval prompt for each feature.
 
 With AI Mode off, no tab or page content is sent to Groq. Pressing **Test key** sends your key to Groq to check it.
 
@@ -85,12 +79,15 @@ Your Groq key is kept in Chrome local extension storage. It is not synced by Sid
 | `downloads` | Saving screenshots |
 | `notifications`, `alarms` | Many-tabs notification, ending the 5-minute pass |
 | `contextMenus` | Right-click menu actions |
-| `favicon` | Requested but not currently used |
+| `favicon` | Showing website icons from Chrome's local store |
+
+## Reading Mode
+
+Extracted article HTML is filtered through an allowlist before display. Scripts, frames, forms, form fields, embedded media, redirects, stylesheets and inline styles are removed. Images and links are kept.
 
 ## Known limitations
 
-- The in-app onboarding says "Everything lives on this device". That is broader than the behaviour described here.
-- Website icon requests send URLs to Google, even with AI Mode off.
+- With AI Mode on, several requests are automatic, as listed above.
 - The API key is not encrypted.
-- Reading Mode displays HTML extracted from the page without an additional sanitising step.
+- Reading Mode images are fetched from third-party servers, which can see that request.
 - Sidekick has not had an independent security or privacy review.

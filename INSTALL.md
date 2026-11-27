@@ -6,8 +6,8 @@ This means you need to load it manually in Chrome. Please read [PRIVACY.md](PRIV
 
 ## Step 1: Download and extract the ZIP
 
-1. Go to the [v1.0 Beta release](https://github.com/abidfayaz/sidekick-browser-workspace-manager/releases/tag/v1.0-beta).
-2. Download `sidekick-v1.0-beta.zip`.
+1. Go to the [v1.0.1 Beta release](https://github.com/abidfayaz/sidekick-browser-workspace-manager/releases/tag/v1.0.1-beta).
+2. Download `sidekick-v1.0.1-beta.zip`.
 3. Extract the ZIP.
 4. Inside the extracted files, find the folder that **directly contains `manifest.json`**. It is named `chrome-mv3`.
 
@@ -33,6 +33,16 @@ If Chrome reports that the manifest file is missing, you selected the wrong fold
 
 Sidekick should now replace your new tab page.
 
+## Upgrading from v1.0
+
+Chrome ties an unpacked extension's saved data to its folder location. To keep your settings, workspaces and Read Later items:
+
+1. **Do not remove** Sidekick from `chrome://extensions`.
+2. Extract the new ZIP somewhere temporary.
+3. Delete the files inside your existing `chrome-mv3` folder, then copy the new `chrome-mv3` files into that same folder.
+4. Click **Reload** on the Sidekick card in `chrome://extensions`. This step is required.
+5. Check that the version shown is 0.1.1.
+
 ## Optional AI setup
 
 Sidekick's core workflows work without AI.
@@ -45,7 +55,7 @@ To use AI features:
 4. Test the key and save it.
 5. Turn on **AI Mode**.
 
-With AI Mode on, some requests to Groq are automatic. See [PRIVACY.md](PRIVACY.md). Your key is stored locally and is not encrypted.
+AI Mode turns on only when you choose. With it on, some requests to Groq are automatic. See [PRIVACY.md](PRIVACY.md). Your key is stored locally and is not encrypted.
 
 ## Important note
 
