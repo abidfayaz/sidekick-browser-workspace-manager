@@ -2,52 +2,53 @@
 
 Sidekick is currently shared as a manual install beta through GitHub.
 
-This means you need to load it manually in Chrome.
+This means you need to load it manually in Chrome. Please read [PRIVACY.md](PRIVACY.md) first.
 
-## Step 1: Download the ZIP
+## Step 1: Download and extract the ZIP
 
-1. Go to the latest GitHub Release.
-2. Download the Sidekick ZIP file.
-3. Unzip the file on your computer.
+1. Go to the [v1.0 Beta release](https://github.com/abidfayaz/sidekick-browser-workspace-manager/releases/tag/v1.0-beta).
+2. Download `sidekick-v1.0-beta.zip`.
+3. Extract the ZIP.
+4. Inside the extracted files, find the folder that **directly contains `manifest.json`**. It is named `chrome-mv3`.
+
+Keep this folder in place after installing. Chrome loads the extension from it.
 
 ## Step 2: Open the Chrome Extensions page
 
-Open Chrome and go to:
-chrome://extensions
+Open Chrome and go to `chrome://extensions`.
 
-Step 3: Turn on Developer Mode
+## Step 3: Turn on Developer mode
 
-On the Chrome Extensions page, turn on:
+Turn on **Developer mode**, usually shown at the top right.
 
-Developer mode
+## Step 4: Load the extension
 
-This is usually shown at the top-right.
+1. Click **Load unpacked**.
+2. Select the `chrome-mv3` folder, the one that directly contains `manifest.json`.
+3. Click **Select Folder** or **Open**.
 
-Step 4: Load the extension
+If Chrome reports that the manifest file is missing, you selected the wrong folder level.
 
-Click Load unpacked.
-Select the unzipped Sidekick extension folder.
-Click Open / Select Folder.
-
-Step 5: Open a new tab
-
-Open a new tab in Chrome.
+## Step 5: Open a new tab
 
 Sidekick should now replace your new tab page.
 
-Optional AI setup
+## Optional AI setup
 
-Sidekick works without AI.
+Sidekick's core workflows work without AI.
 
 To use AI features:
 
-Open the Sidekick extension popup.
-Go to Settings.
-Add your Groq API key.
-Test the key.
-Turn on AI Mode.
-Important note
+1. Open the Sidekick extension popup.
+2. Go to **Settings**.
+3. Add your Groq API key.
+4. Test the key and save it.
+5. Turn on **AI Mode**.
+
+With AI Mode on, some requests to Groq are automatic. See [PRIVACY.md](PRIVACY.md). Your key is stored locally and is not encrypted.
+
+## Important note
 
 Because this is a manual beta, Chrome may show developer-mode warnings. This is expected for manually loaded extensions.
 
-If anything does not work, please share feedback using the feedback form linked in the README.
+If anything does not work, please use the feedback form linked in the [README](README.md).
